@@ -31,21 +31,23 @@ pub fn main() {
                 Event::KeyDown { keycode: Some(Keycode::Escape), .. } => {
                     break 'running;
                 },
-                Event::KeyDown { keycode: Some(Keycode::Down), .. } => {
+               
+                Event::KeyUp { keycode: Some(Keycode::Down), .. } => {
                     sim.spawn_vehicle(Direction::FromNorth);
                 },
-                Event::KeyDown { keycode: Some(Keycode::Up), .. } => {
+                Event::KeyUp { keycode: Some(Keycode::Up), .. } => {
                     sim.spawn_vehicle(Direction::FromSouth);
                 },
-                Event::KeyDown { keycode: Some(Keycode::Right), .. } => {
+                Event::KeyUp { keycode: Some(Keycode::Right), .. } => {
                     sim.spawn_vehicle(Direction::FromWest);
                 },
-                Event::KeyDown { keycode: Some(Keycode::Left), .. } => {
+                Event::KeyUp { keycode: Some(Keycode::Left), .. } => {
                     sim.spawn_vehicle(Direction::FromEast);
                 },
-                Event::KeyDown { keycode: Some(Keycode::R), .. } => {
+                Event::KeyUp { keycode: Some(Keycode::R), .. } => {
                     sim.spawn_random();
                 },
+        
                 Event::KeyDown { keycode: Some(Keycode::Space), .. } => {
                     sim.clear_vehicles();
                 },
